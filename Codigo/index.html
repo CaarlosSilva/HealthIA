@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HealthAI · Assistente de saúde</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><aside id="side"><div class="brand"><b class="cross">✚</b> HealthAI</div><button id="newChat" class="primary">＋ Nova conversa</button><h2>Histórico da sessão</h2><nav id="history"></nav><small>As conversas ficam nesta aba até você recarregar ou fechar.</small></aside>
+<main><header><button id="menu" aria-label="Alternar histórico">☰</button><strong>Assistente de saúde</strong><button id="config">⚙ Configurar IA</button></header><section id="scroll"><div id="welcome"><div class="emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 33h13l7-17 11 34 7-17h14"/></svg></div><h1>Como posso ajudar?</h1><p>Entenda termos de saúde e organize suas dúvidas para a próxima consulta.</p><div class="cards"><button data-prompt="Explique em linguagem simples o termo "><i>Aa</i>Entender um termo</button><button data-prompt="Me ajude a organizar perguntas para uma consulta sobre "><i>☷</i>Preparar uma consulta</button></div></div><article id="messages" aria-live="polite"></article></section>
+<footer><div class="composer"><div id="attachment"></div><textarea id="draft" aria-label="Sua mensagem" placeholder="Escreva sua dúvida…" rows="2"></textarea><div class="actions"><button id="attach">Anexar</button><button id="camera">Câmera</button><button id="mic">Microfone</button><button class="primary" id="send">Enviar</button></div></div><input hidden type="file" id="file" accept=".txt,image/jpeg,image/png,image/webp"><div id="status" role="status"></div><small>Respostas geradas por IA podem conter erros. Revise orientações com um profissional de saúde.</small></footer></main>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<h2 id="settingsTitle">Conectar ao Gemini</h2>
+<p>Insira sua chave pessoal para conversar e analisar imagens. Ela fica na memória desta aba até você fechar ou recarregar a página.</p>
+<label>Chave da API Gemini<input type="password" id="key" autocomplete="off" placeholder="Cole sua chave aqui"></label>
+<details id="keyGuide"><summary>Como pegar a chave?</summary><ol>
+<li>Abra a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">página de chaves do Google AI Studio</a> e entre com sua conta Google.</li>
+<li>Se já existir uma chave no seu projeto, copie-a. Para gerar outra, clique em <strong>Create API key</strong> (Criar chave de API).</li>
+<li>Selecione um projeto ou crie um novo, confirme e copie a chave gerada.</li>
+<li>Volte ao HealthAI, cole a chave no campo acima e clique em <strong>Salvar chave</strong>.</li>
+</ol><p>Para usar a cota gratuita, confira o nível e os limites do seu projeto no AI Studio. Em projetos com faturamento ativo, pode haver cobrança. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Consultar preços e cotas</a></p></details>
+<div class="actions"><button data-close>Cancelar</button><button class="primary" id="save">Salvar chave</button></div></dialog>
+<dialog id="review"><h2>Revisar envio</h2><p>A mensagem, o anexo selecionado e o contexto desta conversa serão enviados ao Google Gemini. Remova nomes, CPF e outros dados sensíveis. Use exemplos fictícios.</p><div class="actions"><button data-close>Voltar e editar</button><button class="primary" id="confirm">Confirmar envio</button></div></dialog>
+<dialog id="photo"><h2>Fotografar material educativo</h2><video id="video" autoplay muted playsinline></video><div class="actions"><button data-close>Cancelar</button><button id="capture" class="primary">Capturar</button></div></dialog>
+<dialog id="voice"><h2>Ditado por voz</h2><p>O navegador pode enviar áudio ao serviço de reconhecimento de voz dele. A transcrição aparece no campo de texto para você revisar.</p><div class="actions"><button data-close>Cancelar</button><button id="listen" class="primary">Iniciar ditado</button></div></dialog></body></html>
+

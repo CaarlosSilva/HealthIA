@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Use estes metadados para citar o HealthAI."
+title: "HealthAI - Assistente de educação em saúde"
+abstract: "MVP web de educação em saúde para explicar materiais e preparar perguntas para consultas. Integra texto e visão pelo Gemini e ditado pelo navegador, com revisão antes do envio e histórico em memória."
+authors:
+  - family-names: "da Silva"
+    given-names: "Carlos Henrique Ferreira"
+  - family-names: "Rocha"
+    given-names: "Diego Silva Caldeira"
+    name-suffix: "Professor"
+    affiliation: "PUC Minas"
+keywords:
+  - educação em saúde
+  - inteligência artificial multimodal
+  - aplicação web
+license: CC-BY-4.0
+version: 1.0.0
